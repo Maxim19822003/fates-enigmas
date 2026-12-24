@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<base href="./dist/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#111021">
+<meta name="description" content="Карта дня, интерактивные расклады, справочник всех 78 карт и личные заметки.">
+<title>Fate’s Enigmas — Загадки судьбы</title>
+<link rel="stylesheet" href="style.css">
+<script src="cards.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="header"><div class="header-inner"><button class="brand" data-page="home" aria-label="На главную"><span class="brand-mark">☾<span>✦</span></span><span class="brand-text">Fate’s Enigmas<small>ЗАГАДКИ СУДЬБЫ</small></span></button><nav class="desktop-nav" aria-label="Разделы"><button data-page="home">Сегодня</button><button data-page="spreads">Расклады</button><button data-page="library">Колода</button><button data-page="journal">Дневник</button></nav><span class="header-date" id="headerDate"></span></div></header>
+<main id="app" tabindex="-1"></main>
+<footer class="site-footer"><span>Fate’s Enigmas</span><span>Карты — повод для размышлений, не предсказание будущего.</span></footer>
+<nav class="bottom-nav" aria-label="Разделы"><button data-page="home"><span>☾</span>Сегодня</button><button data-page="spreads"><span>♧</span>Расклады</button><button data-page="library"><span>▤</span>Колода</button><button data-page="journal"><span>✎</span>Дневник</button></nav>
+<dialog id="dialog" aria-label="Подробности карты"><div id="dialogContent"></div><button class="dialog-close" data-act="close" aria-label="Закрыть">×</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
