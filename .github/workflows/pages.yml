@@ -1,0 +1,53 @@
+name: Publish Fate's Enigmas
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate static application
+        run: |
+          test -f dist/index.html
+          node --check dist/app.js
+          node --check dist/cards.js
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('dist')
+          cards = json.loads((root / 'cards.js').read_text().strip().removeprefix('const CARDS = ').removesuffix(';'))
+          assert len(cards) == 78
+          assert len({card['image'] for card in cards}) == 78
+          assert all((root / card['image']).is_file() for card in cards)
+          assert (root / 'assets/deck/card_back.webp').is_file()
+          print('78 cards and card back validated')
+          PY
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Package public app only
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
